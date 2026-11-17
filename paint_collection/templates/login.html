@@ -1,12 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'base.html' %}
+{% block content %}
 {% load static %}
-<head>
-    <meta charset="UTF-8">
-    <title>Login Page</title>
-    <link rel="stylesheet" href="{% static 'css/output.css' %}"/>
-</head>
-<body>
+
 <form method="post">
     {% csrf_token %}
     <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
@@ -28,5 +23,4 @@
         {% endfor %}
     {% endif %}
 </div>
-</body>
-</html>
+{% endblock %}

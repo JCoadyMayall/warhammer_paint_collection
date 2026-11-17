@@ -3,5 +3,5 @@
 @source "../paint_collection/templates";
 
 @plugin "./daisyui.mjs" {
-    themes: abyss --default;
+    themes: abyss --default, silk;
 }
