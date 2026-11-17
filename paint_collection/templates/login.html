@@ -21,5 +21,12 @@
       <button class="btn btn-neutral mt-4">Login</button>
     </fieldset>
 </form>
+<div>
+    {% if messages %}
+        {% for message in messages %}
+            {{ message }}
+        {% endfor %}
+    {% endif %}
+</div>
 </body>
 </html>
