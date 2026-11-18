@@ -3,21 +3,11 @@
 {% load static %}
 
 <div class="grid justify-center m-36">
-    <form method="post">
+    <form method="post" action="/register/">
         {% csrf_token %}
         <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
-          <legend class="fieldset-legend">Register</legend>
-
-          <label class="label">Username</label>
-          <input type="text" class="input" name="username" placeholder="Username" />
-
-          <label class="label">Password</label>
-          <input type="password" class="input" name="password" placeholder="Password" />
-
-          <label class="label">Re-enter Password</label>
-          <input type="password" class="input" name="password" placeholder="Re-enter Password" />
-
-          <button class="btn btn-neutral mt-4">Login</button>
+            {{ form }}
+          <button class="btn btn-neutral mt-4">Register</button>
         </fieldset>
     </form>
     <div class="badge badge-soft badge-primary mt-4 p-4">

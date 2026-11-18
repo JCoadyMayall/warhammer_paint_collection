@@ -6110,11 +6110,6 @@
       bottom: auto;
       --toast-y: 0;
     }
-  }
-  .top-0 {
-    top: 0px;
-  }
-  @layer daisyui.l1.l2 {
     .dock-sm {
       height: calc(0.25rem * 14);
       height: 3.5rem;
@@ -6552,9 +6547,6 @@
     --join-r-es: initial;
     --join-r-ee: initial;
   }
-  .z-50 {
-    z-index: 50;
-  }
   @layer daisyui.l1.l2.l3 {
     .tab-content {
       order: var(--tabcontent-order);
@@ -6675,11 +6667,6 @@
       height: 100%;
       object-fit: cover;
     }
-  }
-  .col-span-4 {
-    grid-column: span 4 / span 4;
-  }
-  @layer daisyui.l1.l2.l3 {
     .timeline-end {
       grid-column-start: 1;
       grid-column-end: 4;
@@ -7041,14 +7028,8 @@
       gap: calc(0.25rem * 4);
     }
   }
-  .m-6 {
-    margin: calc(var(--spacing) * 6);
-  }
   .m-36 {
     margin: calc(var(--spacing) * 36);
-  }
-  .mx-12 {
-    margin-inline: calc(var(--spacing) * 12);
   }
   @layer daisyui.l1.l2 {
     .file-input-ghost {
@@ -7280,9 +7261,6 @@
   }
   .mt-6 {
     margin-top: calc(var(--spacing) * 6);
-  }
-  .mt-12 {
-    margin-top: calc(var(--spacing) * 12);
   }
   @layer daisyui.l1.l2.l3 {
     .footer-title {
@@ -8173,9 +8151,6 @@
   .flex-grow {
     flex-grow: 1;
   }
-  .basis-full {
-    flex-basis: 100%;
-  }
   .border-collapse {
     border-collapse: collapse;
   }
@@ -8396,9 +8371,6 @@
       grid-auto-flow: column dense;
     }
   }
-  .grid-cols-1 {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-  }
   .join-horizontal {
     flex-direction: row;
     --join-v: 0;
@@ -8408,9 +8380,6 @@
     flex-direction: column;
     --join-v: 1;
     --join-h: 0;
-  }
-  .flex-row {
-    flex-direction: row;
   }
   .flex-wrap {
     flex-wrap: wrap;
@@ -9258,14 +9227,6 @@
       font-size: 0.6875rem;
     }
   }
-  .text-3xl {
-    font-size: var(--text-3xl);
-    line-height: var(--tw-leading, var(--text-3xl--line-height));
-  }
-  .text-lg {
-    font-size: var(--text-lg);
-    line-height: var(--tw-leading, var(--text-lg--line-height));
-  }
   .text-xl {
     font-size: var(--text-xl);
     line-height: var(--tw-leading, var(--text-xl--line-height));
@@ -9371,12 +9332,6 @@
       font-size: 1.25rem;
       --otp-size: calc(var(--size-field, 0.25rem) * 6);
     }
-  }
-  .font-bold {
-    --tw-font-weight: var(--font-weight-bold);
-    font-weight: var(--font-weight-bold);
-  }
-  @layer daisyui.l1.l2 {
     .alert-error {
       color: var(--color-error-content);
       --alert-border-color: var(--color-error);
@@ -9711,10 +9666,6 @@
   .underline {
     text-decoration-line: underline;
   }
-  .shadow-lg {
-    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
   .shadow-sm {
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -9722,6 +9673,10 @@
   .outline {
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
+  }
+  .blur {
+    --tw-blur: blur(8px);
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
   }
   .filter {
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
@@ -10658,10 +10613,6 @@
   inherits: false;
   initial-value: solid;
 }
-@property --tw-font-weight {
-  syntax: "*";
-  inherits: false;
-}
 @property --tw-ordinal {
   syntax: "*";
   inherits: false;
@@ -10854,7 +10805,6 @@
       --tw-skew-x: initial;
       --tw-skew-y: initial;
       --tw-border-style: solid;
-      --tw-font-weight: initial;
       --tw-ordinal: initial;
       --tw-slashed-zero: initial;
       --tw-numeric-figure: initial;

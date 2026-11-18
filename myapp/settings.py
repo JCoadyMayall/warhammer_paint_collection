@@ -37,9 +37,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.forms',
     'paint_collection',
     'tailwindcss',
+    'daisy_forms',
 ]
+
+FORM_RENDERER = "daisy_forms.renderers.DaisyFormRenderer"
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
