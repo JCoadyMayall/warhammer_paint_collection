@@ -5,3 +5,9 @@
 @plugin "./daisyui.mjs" {
     themes: abyss --default, silk;
 }
+
+/*
+command for automatically updating CSS output file when CSS changes are made:
+
+static\css\tailwindcss.exe -i static/css/input.css -o static/css/output.css --watch
+*/

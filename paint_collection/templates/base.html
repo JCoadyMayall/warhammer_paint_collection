@@ -7,8 +7,8 @@
     <link rel="stylesheet" href="{% static 'css/output.css' %}"/>
 </head>
 <body>
-<div class="navbar bg-base-100 shadow-sm">
-  <div class="flex-none">
+<div class="navbar bg-base-100 shadow-sm flex">
+  <div>
     <button class="btn btn-square btn-ghost">
       <svg
           aria-label="Menu"
@@ -25,11 +25,15 @@
       </svg>
     </button>
   </div>
-  <div class="flex-1">
+  <div class="grow">
     <a href="/" class="btn btn-ghost text-xl">Paint Collection</a>
   </div>
-  <div class="flex-none">
-<div>
+  <div class="flex items-center">
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="btn btn-secondary mr-12">Logout</button>
+    </form>
+    <div class="">
         <label class="flex cursor-pointer gap-2">
           <svg
             xmlns="http://www.w3.org/2000/svg"
