@@ -26,13 +26,22 @@
     </button>
   </div>
   <div class="grow">
-    <a href="/" class="btn btn-ghost text-xl">Paint Collection</a>
+    <a href="/" class="btn btn-ghost text-xl">Home 🏠</a>
+      |
+    <a href="/paint_collection/" class="btn btn-ghost text-xl">Paint Collection 🎨</a>
   </div>
   <div class="flex items-center">
-    <form method="post" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button class="btn btn-secondary mr-12">Logout</button>
-    </form>
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="btn btn-error mr-12">Logout</button>
+        </form>
+    {% else %}
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            <button class="btn btn-primary mr-12">Login</button>
+        </form>
+    {% endif %}
     <div class="">
         <label class="flex cursor-pointer gap-2">
           <svg
