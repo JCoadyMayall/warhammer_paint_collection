@@ -2,6 +2,49 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
+from django.conf import settings
+
+import json
+from functools import lru_cache
+from pathlib import Path
+
+
+
+PAINTS_FILE_PATHS = Path(settings.BASE_DIR) / "static" / "json"
+
+
+def load_paints():
+    filenames = []
+    for file in PAINTS_FILE_PATHS.glob("*.json"):
+        with open(file) as paints_file:
+            data = json.load(paints_file)
+
+        if isinstance(data, dict):
+            data = [data]
+
+        for item in data:
+            item["source"] = file.stem
+        filenames.extend(data)
+
+    return filenames
+
+
+def search_paints(request):
+    context = {'count': len(load_paints())}
+    return render(request, 'paint_collection.html', context)
+
+
+def search_results(request):
+    query = request.GET.get("search", '')
+
+    all_paints = load_paints()
+    if query:
+        paints = [paint for paint in all_paints if query in paint["name"]]
+    else:
+        paints = []
+
+    context = {"paints": paints, "count": len(load_paints())}
+    return render(request, 'search_results.html', context)
 
 
 def home(request):

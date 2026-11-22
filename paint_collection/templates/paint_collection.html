@@ -2,6 +2,24 @@
 {% block content %}
 {% load static %}
 
-<h1>Paint Collection</h1>
+<h3>
+      <span class="htmx-indicator"> ... </span>
+    </h3>
+
+    <form>
+      {% csrf_token %}
+      <input
+        class="form-control"
+        type="search"
+        name="search"
+        placeholder="Begin Typing To Search Users..."
+        hx-get="/search/results/"
+        hx-trigger="keyup changed, search"
+        hx-target="#search-results"
+        hx-indicator=".htmx-indicator"
+      />
+    </form>
+
+    <div id="search-results">{% include "search_results.html" %}</div>
 
 {% endblock %}
