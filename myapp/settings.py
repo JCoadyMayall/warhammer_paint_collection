@@ -92,8 +92,9 @@ DATABASES = {
         'NAME': 'railway',
         'USER': 'postgres',
         'PASSWORD': os.getenv('DB_PASSWORD'),
-        'HOST': 'postgres.railway.internal',
-        'PORT': '5432',
+        'HOST': 'hayabusa.proxy.rlwy.net',
+        'PORT': '10723',
+        #'DATABASE_URL': os.getenv('DATABASE_URL'),
     }
 }
 
