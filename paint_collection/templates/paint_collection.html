@@ -2,24 +2,48 @@
 {% block content %}
 {% load static %}
 
-<h3>
-      <span class="htmx-indicator"> ... </span>
-    </h3>
 
-    <form>
-      {% csrf_token %}
-      <input
-        class="form-control"
-        type="search"
-        name="search"
-        placeholder="Begin Typing To Search Users..."
-        hx-get="/search/results/"
-        hx-trigger="keyup changed, search"
-        hx-target="#search-results"
-        hx-indicator=".htmx-indicator"
-      />
-    </form>
+<div class="mt-12">
+    <div class="flex w-full justify-center">
+      <div class="card bg-base-300 rounded-box grid flex-initial place-items-center p-16">
+          <label class="input">
+              <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <g
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="2.5"
+                  fill="none"
+                  stroke="currentColor"
+                >
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </g>
+              </svg>
+              <input
+                class="form-control w-64"
+                type="search"
+                name="search"
+                placeholder="Begin Typing To Search Paints..."
+                hx-get="/search/results/"
+                hx-trigger="keyup changed delay:500ms, search"
+                hx-target="#search-results"
+                hx-indicator=".htmx-indicator"
+              />
+          </label>
+           <div id="search-results">
+               {% include "partials/search_results.html" %}
+           </div>
+           <h3>
+               <span class="htmx-indicator">Loading...</span>
+           </h3>
+      </div>
+      <div class="divider divider-horizontal"></div>
+      <div class="card bg-base-300 rounded-box grid h-20 w-64  place-items-center">
+          content
+      </div>
+    </div>
+</div>
 
-    <div id="search-results">{% include "search_results.html" %}</div>
+
 
 {% endblock %}

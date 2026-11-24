@@ -12,7 +12,7 @@ from pathlib import Path
 
 PAINTS_FILE_PATHS = Path(settings.BASE_DIR) / "static" / "json"
 
-
+@lru_cache(maxsize=1)
 def load_paints():
     filenames = []
     for file in PAINTS_FILE_PATHS.glob("*.json"):
@@ -22,8 +22,6 @@ def load_paints():
         if isinstance(data, dict):
             data = [data]
 
-        for item in data:
-            item["source"] = file.stem
         filenames.extend(data)
 
     return filenames
@@ -35,16 +33,16 @@ def search_paints(request):
 
 
 def search_results(request):
-    query = request.GET.get("search", '')
+    query = request.GET.get("search", '').lower().strip()
 
     all_paints = load_paints()
     if query:
-        paints = [paint for paint in all_paints if query in paint["name"]]
+        paints = [paint for paint in all_paints if query in paint["name"].lower().strip()]
     else:
         paints = []
 
     context = {"paints": paints, "count": len(load_paints())}
-    return render(request, 'search_results.html', context)
+    return render(request, 'partials/search_results.html', context)
 
 
 def home(request):
