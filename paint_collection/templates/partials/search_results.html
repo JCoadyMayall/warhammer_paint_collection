@@ -1,5 +1,6 @@
-Matches {{paints|length}} / {{ count }} paint in the directory.
+<div role="alert" class="alert alert-info mb-8">
+   <span>Matches {{paints|length}} / {{ count }} paint in the directory.</span>
+</div>
 {% for paint in paints %}
-<p>{{ paint.name }} - {{ paint.brand }} - {{ paint.range }}</p>
-<p>{{ paint.description }}</p>
+<button class="btn btn-neutral mb-2">{{ paint.name }} - {{ paint.brand }} - {{ paint.range }}</button>
 {% endfor %}
