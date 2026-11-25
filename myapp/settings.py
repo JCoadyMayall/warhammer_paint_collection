@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.forms',
     'paint_collection',
+    'users',
     'tailwindcss',
     'daisy_forms',
     'django_htmx',

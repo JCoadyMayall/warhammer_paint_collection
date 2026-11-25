@@ -1,6 +1,4 @@
-from django.shortcuts import render, redirect
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
-from django.contrib.auth import login, logout
+from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
 from django.conf import settings
 
@@ -9,30 +7,40 @@ from functools import lru_cache
 from pathlib import Path
 
 
-
 PAINTS_FILE_PATHS = Path(settings.BASE_DIR) / "static" / "json"
 
 @lru_cache(maxsize=1)
 def load_paints():
-    filenames = []
+    """
+    Loops over all JSON files and extracts paint data from them to combine into one list.
+    :return: List of paint data.
+    """
+    paint_data = []
     for file in PAINTS_FILE_PATHS.glob("*.json"):
         with open(file) as paints_file:
             data = json.load(paints_file)
 
         if isinstance(data, dict):
             data = [data]
+        paint_data.extend(data)
 
-        filenames.extend(data)
-
-    return filenames
+    return paint_data
 
 
-def search_paints(request):
-    context = {'count': len(load_paints())}
-    return render(request, 'paint_collection.html', context)
+# def search_paints(request):
+#     context = {'count': len(load_paints())}
+#     return render(request, 'paint_collection.html', context)
 
 
 def search_results(request):
+    """
+    Gets a query from user search.
+    Loads all paint data with load_paints() function.
+    Creates a list of paint data based on query.
+    :param request:
+    :return: Search results partial template (returns just search results),
+             context dictionary with paint data and number of total paints.
+    """
     query = request.GET.get("search", '').lower().strip()
 
     all_paints = load_paints()
@@ -45,68 +53,22 @@ def search_results(request):
     return render(request, 'partials/search_results.html', context)
 
 
+def added_paint(request):
+    # Need to add a .save() in here somewhere to add paints to database.
+    if request.method == "POST":
+        return render(request, 'partials/added_paint.html')
+
+
 def home(request):
     return render(request, 'home.html')
-
-
-def login_user(request):
-    """
-    Checks if form is being submitted - if so, validates login credentials and logs user in.
-    If login credentials are not valid, redirects to home page.
-    :param request:
-    :return: Renders login template with submitted form.
-    """
-    if request.method == "POST":
-        form = AuthenticationForm(data=request.POST)
-        if form.is_valid():
-            # Returns User object.
-            login(request, form.get_user())
-            if "next" in request.POST:
-                return redirect(request.POST.get("next"))
-            return redirect("home")
-    else:
-        # Creates and displays empty form if method != POST
-        form = AuthenticationForm()
-    return render(request, 'login.html', {"form": form})
-
-
-def logout_user(request):
-    """
-    Checks if form is being submitted (i.e., logout button is being pressed), and logs user out.
-    Redirects user to home page after logging out.
-    :param request:
-    :return: redirects to home page.
-    """
-    if request.method == "POST":
-        logout(request)
-        return redirect("home")
-
-
-def register_user(request):
-    """
-    Checks if form is being submitted (i.e., register button is being pressed).
-    Creates a new user with the given input, if input is valid (i.e., username not already taken,
-    both passwords match, and passwords pass the requirements.)
-    :param request:
-    :return: Renders registration template with submitted form.
-    """
-    if request.method == "POST":
-        form = UserCreationForm(request.POST)
-        if form.is_valid():
-            # Saves newly created user in database and logs user in.
-            login(request, form.save())
-            return redirect("home")
-    else:
-        form = UserCreationForm()
-    return render(request, 'register.html', {"form": form})
 
 
 @login_required(login_url="/login/")
 # Only displays if a user is logged in.
 def paint_collection(request):
     """
-
+    Main app functionality, i.e., adding paints to collection, viewing collection.
     :param request:
-    :return:
+    :return: Paint collection page template.
     """
     return render(request, 'paint_collection.html')

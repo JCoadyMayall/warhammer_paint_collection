@@ -2,5 +2,13 @@
    <span>Matches {{paints|length}} / {{ count }} paint in the directory.</span>
 </div>
 {% for paint in paints %}
-<button class="btn btn-neutral mb-2">{{ paint.name }} - {{ paint.brand }} - {{ paint.range }}</button>
+<form>
+   <button hx-post="{% url 'added_paint' %}"
+           hx-target="#collection"
+           hx-swap="innerHTML"
+           hx-vals='{"paint_name": "{{ paint.name }}"}'
+           class="btn btn-neutral mb-2">
+      {{ paint.name }} - {{ paint.brand }} - {{ paint.range }}
+   </button>
+</form>
 {% endfor %}

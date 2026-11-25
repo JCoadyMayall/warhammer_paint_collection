@@ -1,7 +1,7 @@
 from django.db import models
 
 
-class UserPaint(models.Model):
+class Paint(models.Model):
     id = models.CharField(max_length=50, primary_key=True)
     name = models.CharField(max_length=50)
     brand = models.CharField(max_length=50)
