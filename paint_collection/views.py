@@ -27,11 +27,6 @@ def load_paints():
     return paint_data
 
 
-# def search_paints(request):
-#     context = {'count': len(load_paints())}
-#     return render(request, 'paint_collection.html', context)
-
-
 def search_results(request):
     """
     Gets a query from user search.
@@ -49,14 +44,17 @@ def search_results(request):
     else:
         paints = []
 
+    request.session["user_paints"] = paints
+    print(request.session["user_paints"])
     context = {"paints": paints, "count": len(load_paints())}
     return render(request, 'partials/search_results.html', context)
 
 
 def added_paint(request):
-    # Need to add a .save() in here somewhere to add paints to database.
-    if request.method == "POST":
-        return render(request, 'partials/added_paint.html')
+    # Need to add a .save() in here somewhere to add paints to database(?)
+    user_paints = request.session['user_paints']
+    context = {"user_paints": user_paints}
+    return render(request, 'partials/added_paint.html', context)
 
 
 def home(request):

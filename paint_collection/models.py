@@ -8,9 +8,9 @@ class Paint(models.Model):
     range = models.CharField(max_length=50)
     type = models.CharField(max_length=50)
     hex = models.CharField(max_length=50)
-    code = models.CharField(max_length=50, null=True)
+    code = models.CharField(max_length=50, blank=True, null=True)
     discontinued = models.BooleanField()
-    metallic = models.BooleanField(default=False)
+    metallic = models.BooleanField(default=False, blank=True, null=True)
 
     def __str__(self):
         return self.name
