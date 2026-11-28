@@ -1,10 +1,13 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from django.conf import settings
 
 import json
 from functools import lru_cache
 from pathlib import Path
+
+from .models import Paint
 
 
 PAINTS_FILE_PATHS = Path(settings.BASE_DIR) / "static" / "json"
@@ -44,17 +47,30 @@ def search_results(request):
     else:
         paints = []
 
-    request.session["user_paints"] = paints
-    print(request.session["user_paints"])
     context = {"paints": paints, "count": len(load_paints())}
     return render(request, 'partials/search_results.html', context)
 
 
+@login_required(login_url="/login/")
+@require_POST
 def added_paint(request):
-    # Need to add a .save() in here somewhere to add paints to database(?)
-    user_paints = request.session['user_paints']
-    context = {"user_paints": user_paints}
-    return render(request, 'partials/added_paint.html', context)
+    user_paint = Paint(
+        user=request.user,
+        id=request.POST.get("id"),
+        name=request.POST.get("name"),
+        brand=request.POST.get("brand"),
+        range=request.POST.get("range"),
+        type=request.POST.get("type"),
+        hex=request.POST.get("hex"),
+        code=request.POST.get("code"),
+        discontinued=request.POST.get("discontinued"),
+        metallic=request.POST.get("metallic"),
+    )
+
+    user_paint.save()
+
+    collection = Paint.objects.filter(user=request.user)
+    return render(request, "partials/added_paint.html", {"collection": collection})
 
 
 def home(request):

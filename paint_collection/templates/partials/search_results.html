@@ -4,8 +4,17 @@
 {% for paint in paints %}
 <button hx-post="{% url 'added_paint' %}"
         hx-trigger="click"
-        hx-target="#collection"
-        hx-swap="innerHTML"
+        hx-vals='{
+        "id": "{{ paint.id }}",
+        "name": "{{ paint.name }}",
+        "brand": "{{ paint.brand }}",
+        "range": "{{ paint.range }}",
+        "type": "{{ paint.type }}",
+        "hex": "{{ paint.hex }}",
+        "code": "{{ paint.code }}",
+        "discontinued": "{{ paint.discontinued }}",
+        "metallic": "{{ paint.metallic }}"
+        }'
         class="btn btn-neutral mb-2">
    {{ paint.name }} - {{ paint.brand }} - {{ paint.range }}
 </button>
