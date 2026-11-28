@@ -1,4 +1,4 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.conf import settings
@@ -30,6 +30,7 @@ def load_paints():
     return paint_data
 
 
+
 def search_results(request):
     """
     Gets a query from user search.
@@ -54,20 +55,21 @@ def search_results(request):
 @login_required(login_url="/login/")
 @require_POST
 def added_paint(request):
-    user_paint = Paint(
+
+    Paint.objects.update_or_create(
         user=request.user,
         paint_id=request.POST.get("id"),
-        name=request.POST.get("name"),
-        brand=request.POST.get("brand"),
-        range=request.POST.get("range"),
-        type=request.POST.get("type"),
-        hex=request.POST.get("hex"),
-        code=request.POST.get("code"),
-        discontinued=request.POST.get("discontinued"),
-        metallic=request.POST.get("metallic"),
+        defaults={
+            "name": request.POST.get("name"),
+            "brand": request.POST.get("brand"),
+            "range": request.POST.get("range"),
+            "type": request.POST.get("type"),
+            "hex": request.POST.get("hex"),
+            "code": request.POST.get("code"),
+            "discontinued": request.POST.get("discontinued"),
+            "metallic": request.POST.get("metallic"),
+        }
     )
-
-    user_paint.save()
 
     collection = Paint.objects.filter(user=request.user)
     return render(request, "partials/added_paint.html", {"collection": collection})
