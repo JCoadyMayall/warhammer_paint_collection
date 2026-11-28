@@ -8,6 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from .models import Paint
+from .utils import get_user_collection
 
 
 PAINTS_FILE_PATHS = Path(settings.BASE_DIR) / "static" / "json"
@@ -28,7 +29,6 @@ def load_paints():
         paint_data.extend(data)
 
     return paint_data
-
 
 
 def search_results(request):
@@ -55,7 +55,13 @@ def search_results(request):
 @login_required(login_url="/login/")
 @require_POST
 def added_paint(request):
-
+    """
+    Adds a user selection from search_results to database, with their user_id.
+    :param request:
+    :return: added_paint partial template (displays added paints),
+             context dictionary with paints user has added to their collection.
+    """
+    # Creates a new database entry with paint data, if entry does not exit, or updates existing one.
     Paint.objects.update_or_create(
         user=request.user,
         paint_id=request.POST.get("id"),
@@ -71,7 +77,7 @@ def added_paint(request):
         }
     )
 
-    collection = Paint.objects.filter(user=request.user)
+    collection = get_user_collection(request.user)
     return render(request, "partials/added_paint.html", {"collection": collection})
 
 
@@ -80,12 +86,11 @@ def home(request):
 
 
 @login_required(login_url="/login/")
-# Only displays if a user is logged in.
 def paint_collection(request):
     """
     Main app functionality, i.e., adding paints to collection, viewing collection.
     :param request:
-    :return: Paint collection page template.
+    :return: Paint collection page template and user collection database object.
     """
-    collection = Paint.objects.filter(user=request.user)
-    return render(request, 'paint_collection.html', {"collection": collection})
+    collection = get_user_collection(request.user)
+    return render(request, 'paint_collection.html', context={"collection": collection})
