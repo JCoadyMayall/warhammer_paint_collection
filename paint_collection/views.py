@@ -56,7 +56,7 @@ def search_results(request):
 def added_paint(request):
     user_paint = Paint(
         user=request.user,
-        id=request.POST.get("id"),
+        paint_id=request.POST.get("id"),
         name=request.POST.get("name"),
         brand=request.POST.get("brand"),
         range=request.POST.get("range"),
@@ -85,4 +85,5 @@ def paint_collection(request):
     :param request:
     :return: Paint collection page template.
     """
-    return render(request, 'paint_collection.html')
+    collection = Paint.objects.filter(user=request.user)
+    return render(request, 'paint_collection.html', {"collection": collection})

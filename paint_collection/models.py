@@ -4,7 +4,7 @@ from django.db import models
 
 class Paint(models.Model):
     user = models.ForeignKey(User, default=1, on_delete=models.CASCADE)
-    id = models.CharField(max_length=50, primary_key=True, unique=True)
+    paint_id = models.CharField(max_length=50)
     name = models.CharField(max_length=50)
     brand = models.CharField(max_length=50)
     range = models.CharField(max_length=50)
