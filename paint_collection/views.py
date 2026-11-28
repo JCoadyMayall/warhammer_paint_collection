@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.conf import settings
@@ -76,6 +76,21 @@ def added_paint(request):
             "metallic": request.POST.get("metallic"),
         }
     )
+
+    collection = get_user_collection(request.user)
+    return render(request, "partials/added_paint.html", {"collection": collection})
+
+
+def remove_paint(request, pk):
+    """
+    Removes a user selection from their paint collection, based on its Primary Key (pk).
+    :param request:
+    :param pk: Primary key of user collection (default is "id"; values are unique).
+    :return: Returns the add_paint partial template with the selected paints removed.
+    """
+    # pk is useful as an argument here as each value will be unique to a single entry
+    paint = get_object_or_404(Paint, pk=pk, user=request.user)
+    paint.delete()
 
     collection = get_user_collection(request.user)
     return render(request, "partials/added_paint.html", {"collection": collection})
