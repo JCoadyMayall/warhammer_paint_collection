@@ -10,8 +10,13 @@
     --color-black: #000;
     --spacing: 0.25rem;
     --container-xs: 20rem;
+    --container-sm: 24rem;
     --text-xl: 1.25rem;
     --text-xl--line-height: calc(1.75 / 1.25);
+    --text-5xl: 3rem;
+    --text-5xl--line-height: 1;
+    --font-weight-bold: 700;
+    --radius-lg: 0.5rem;
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
     --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --default-transition-duration: 150ms;
@@ -8013,6 +8018,12 @@
       width: var(--size);
       height: var(--size);
     }
+  }
+  .size-\[1\.2em\] {
+    width: 1.2em;
+    height: 1.2em;
+  }
+  @layer daisyui.l1.l2 {
     .dock-md {
       height: 4rem;
       height: calc(4rem + env(safe-area-inset-bottom));
@@ -8029,6 +8040,9 @@
   }
   .h-\[1em\] {
     height: 1em;
+  }
+  .min-h-screen {
+    min-height: 100vh;
   }
   @layer daisyui.l1.l2 {
     .btn-wide {
@@ -8156,6 +8170,9 @@
   }
   .w-xs {
     width: var(--container-xs);
+  }
+  .max-w-sm {
+    max-width: var(--container-sm);
   }
   .flex-initial {
     flex: 0 auto;
@@ -8405,6 +8422,9 @@
     --join-v: 1;
     --join-h: 0;
   }
+  .flex-col {
+    flex-direction: column;
+  }
   .flex-wrap {
     flex-wrap: wrap;
   }
@@ -8554,6 +8574,9 @@
   }
   .rounded-field {
     border-radius: var(--radius-field);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
   }
   .rounded-selector {
     border-radius: var(--radius-selector);
@@ -9227,6 +9250,11 @@
       padding-inline: calc(0.25rem * 2);
       padding-block: 0.25rem;
     }
+  }
+  .py-6 {
+    padding-block: calc(var(--spacing) * 6);
+  }
+  @layer daisyui.l1.l2 {
     .file-input-xl {
       padding-inline-end: calc(0.25rem * 6);
       --size: calc(var(--size-field, 0.25rem) * 14);
@@ -9268,6 +9296,10 @@
     .file-input-xs::file-selector-button {
       font-size: 0.6875rem;
     }
+  }
+  .text-5xl {
+    font-size: var(--text-5xl);
+    line-height: var(--tw-leading, var(--text-5xl--line-height));
   }
   .text-xl {
     font-size: var(--text-xl);
@@ -9374,6 +9406,12 @@
       font-size: 1.25rem;
       --otp-size: calc(var(--size-field, 0.25rem) * 6);
     }
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  @layer daisyui.l1.l2 {
     .alert-error {
       color: var(--color-error-content);
       --alert-border-color: var(--color-error);
@@ -9710,6 +9748,10 @@
   }
   .opacity-50 {
     opacity: 50%;
+  }
+  .shadow-2xl {
+    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-sm {
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
@@ -10388,6 +10430,11 @@
       --size: calc(var(--size-selector, 0.25rem) * 4);
     }
   }
+  @media (width >= 64rem) {
+    .lg\:flex-row {
+      flex-direction: row;
+    }
+  }
 }
 @layer base {
   :where(:root),:root:has(input.theme-controller[value=abyss]:checked),[data-theme=abyss] {
@@ -10654,6 +10701,10 @@
   inherits: false;
   initial-value: solid;
 }
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
 @property --tw-ordinal {
   syntax: "*";
   inherits: false;
@@ -10846,6 +10897,7 @@
       --tw-skew-x: initial;
       --tw-skew-y: initial;
       --tw-border-style: solid;
+      --tw-font-weight: initial;
       --tw-ordinal: initial;
       --tw-slashed-zero: initial;
       --tw-numeric-figure: initial;

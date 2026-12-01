@@ -89,6 +89,7 @@ def remove_paint(request, pk):
     :return: Returns the add_paint partial template with the selected paints removed.
     """
     # pk is useful as an argument here as each value will be unique to a single entry
+    # By default, pk is auto-assigned id key, as no primary key declared in Paint model
     paint = get_object_or_404(Paint, pk=pk, user=request.user)
     paint.delete()
 
@@ -103,7 +104,7 @@ def home(request):
 @login_required(login_url="/login/")
 def paint_collection(request):
     """
-    Main app functionality, i.e., adding paints to collection, viewing collection.
+    Main app functionality, i.e., displaying collection, adding/removing paints from collection.
     :param request:
     :return: Paint collection page template and user collection database object.
     """

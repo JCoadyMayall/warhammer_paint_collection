@@ -17,11 +17,11 @@ def login_user(request):
             login(request, form.get_user())
             if "next" in request.POST:
                 return redirect(request.POST.get("next"))
-            return redirect("home")
+            return redirect("paint_collection")
     else:
         # Creates and displays empty form if method != POST
         form = AuthenticationForm()
-    return render(request, 'login.html', {"form": form})
+    return render(request, "login.html", {"form": form})
 
 
 def logout_user(request):
