@@ -97,7 +97,7 @@ DATABASES = {
         # 'PASSWORD': os.getenv('DB_PASSWORD'),
         # 'HOST': 'hayabusa.proxy.rlwy.net',
         # 'PORT': '10723',
-        #'DATABASE_URL': os.getenv('DATABASE_URL'),
+        # 'DB_URL': os.getenv('DB_URL'),
     }
 }
 

@@ -8018,12 +8018,6 @@
       width: var(--size);
       height: var(--size);
     }
-  }
-  .size-\[1\.2em\] {
-    width: 1.2em;
-    height: 1.2em;
-  }
-  @layer daisyui.l1.l2 {
     .dock-md {
       height: 4rem;
       height: calc(4rem + env(safe-area-inset-bottom));
