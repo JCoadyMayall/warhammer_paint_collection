@@ -15,12 +15,12 @@
 
 {% for paint in collection %}
     <button
-            hx-post="{% url 'remove_paint' paint.pk %}"
-            hx-target="#collection"
-            hx-swap="innerHTML"
-            class="btn btn-neutral mb-2"
-            style="background-color:{{ paint.hex }};
-                color: oklch(from {{ paint.hex }} clamp(0, (l - 0.65) * -1000, 1) 0 0)">
-                {{ paint.name }} - {{ paint.brand }} - {{ paint.range }}
+        hx-post="{% url 'remove_paint' paint.pk %}"
+        hx-target="#collection"
+        hx-swap="innerHTML"
+        class="btn btn-neutral mb-2"
+        style="background-color:{{ paint.hex }};
+               color: oklch(from {{ paint.hex }} clamp(0, (l - 0.65) * -1000, 1) 0 0)">
+            {{ paint.name }} - {{ paint.brand }} - {{ paint.range }}
     </button>
 {% endfor %}
