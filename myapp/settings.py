@@ -29,8 +29,9 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "False").lower() in ("false", "1", "no")
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["warhammerpaintcollection-production.up.railway.app"]
 
+CSRF_TRUSTED_ORIGINS = ["https://warhammerpaintcollection-production.up.railway.app"]
 
 # Application definition
 
