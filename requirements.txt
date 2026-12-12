@@ -5,6 +5,7 @@ django-autocomplete-light==5.0.0
 django-click==2.5.0
 django-daisy-forms==0.1.0
 django-htmx==1.29.0
+gunicorn==27.0.1
 psycopg2==2.9.13
 python-dotenv==1.2.4
 semver==3.1.2
