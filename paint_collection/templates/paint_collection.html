@@ -3,9 +3,17 @@
 {% load static %}
 
 
-<div class="mt-12">
+<div class="mt-12 mb-12">
     <div class="flex w-full justify-center">
-      <div class="card bg-base-300 rounded-box grid flex-initial place-items-center w-128 p-16">
+      <div class="card bg-base-300 rounded-box grid flex-initial
+                  content-start self-start place-items-center w-128 p-16">
+          <div class="aura aura-holo mb-8">
+            <div class="card bg-base-100">
+                <div class="card-body">
+                    <h1 class="text-4xl font-bold p-4">Search Paints</h1>
+                </div>
+            </div>
+        </div>
           <label class="input">
               <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                 <g
@@ -40,8 +48,9 @@
            </h3>
       </div>
       <div class="divider divider-horizontal"></div>
-      <div class="card bg-base-300 rounded-box grid flex-initial items-start justify-items-center w-128 p-16">
-        <div class="aura aura-rainbow mb-8">
+      <div class="card bg-base-300 rounded-box grid flex-initial
+                  items-start content-start self-start justify-items-center w-128 p-16">
+        <div class="aura aura-holo mb-8">
             <div class="card bg-base-100">
                 <div class="card-body">
                     <h1 class="text-4xl font-bold p-4">Your Paints</h1>

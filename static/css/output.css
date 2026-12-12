@@ -7285,6 +7285,9 @@
   .mb-8 {
     margin-bottom: calc(var(--spacing) * 8);
   }
+  .mb-12 {
+    margin-bottom: calc(var(--spacing) * 12);
+  }
   @layer daisyui.l1.l2.l3 {
     .carousel-item {
       box-sizing: content-box;
@@ -8428,6 +8431,9 @@
   .place-items-center {
     place-items: center;
   }
+  .content-start {
+    align-content: flex-start;
+  }
   .items-center {
     align-items: center;
   }
@@ -8445,6 +8451,9 @@
   }
   .gap-4 {
     gap: calc(var(--spacing) * 4);
+  }
+  .self-start {
+    align-self: flex-start;
   }
   .justify-self-end {
     justify-self: flex-end;
