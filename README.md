@@ -1,12 +1,20 @@
 # About
 A web app built in the Django framework and deployed on Railway - https://warhammerpaintcollection-production.up.railway.app/paint_collection/
+
 Features user auth and relational database usage (Postgres). The HTMX library was also used for some functionality.
+
 Postgres database is also hosted on Railway.
+
 
 Users can register and login. They can the search for miniature paints and add them to their collection, which persists due to being stored in a database.
 
 # Purpose
 The main purpose for this project was to make use of Django's built-in user auth features and to practice connecting a database to a project and managing it.
+
+# Additional Features
+I would like to add additional functionality to this app as follows:
+- A feature that recommends other similar paints based on hex value calculations.
+- Access to additional information for each paint when clicked.
 
 # Dependencies
 This app has the following dependencies (as in requirements.txt):
