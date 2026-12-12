@@ -13,25 +13,9 @@
     ></script>
     {% htmx_script %}
 </head>
-<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+<body class="flex flex-col"
+      hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
 <div class="navbar bg-base-100 shadow-sm flex">
-  <div>
-    <button class="btn btn-square btn-ghost">
-      <svg
-          aria-label="Menu"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          class="inline-block h-5 w-5 stroke-current">
-          <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M4 6h16M4 12h16M4 18h16">
-          </path>
-      </svg>
-    </button>
-  </div>
   <div class="grow">
     <a href="/" class="btn btn-ghost text-xl">Home 🏠</a>
       |
@@ -82,9 +66,23 @@
     </div>
   </div>
 </div>
-<main>
+<main class="bg-base-200 min-h-screen">
     {% block content %}
     {% endblock %}
 </main>
+<footer class="footer footer-horizontal bg-neutral text-neutral-content items-center p-4">
+  <aside class="grid-flow-col items-center">
+    <img src="{% static 'images/robin.svg' %}" alt="Robin SVG" width="64" height="64" />
+    <p>Jacob C-M © {% now "Y" %}</p>
+  </aside>
+  <nav class="grid-flow-col gap-4 justify-self-end">
+    <a href="https://www.linkedin.com/in/jacob-coady-mayall-5b7272175/" target="_blank">
+        <img src="{% static 'images/linkedin.svg' %}" alt="LinkedIn Logo" width="48" height="48" />
+    </a>
+    <a href="https://github.com/JCoadyMayall" target="_blank">
+        <img src="{% static 'images/github.svg' %}" alt="Github Logo" width="48" height="48" />
+    </a>
+  </nav>
+</footer>
 </body>
 </html>
